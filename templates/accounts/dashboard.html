@@ -1,0 +1,216 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Farmer's Market{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                <span class="badge bg-success fs-6">{{ user.get_user_type_display }}</span>
+            </div>
+        </div>
+    </div>
+
+    {% if user.user_type == 'farmer' %}
+        <!-- Farmer Dashboard -->
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card stat-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-store fa-3x text-success mb-3"></i>
+                        <h5>My Farm</h5>
+                        {% if farm %}
+                            <p class="text-success">{{ farm.name }}</p>
+                            <a href="{% url 'edit-farm' %}" class="btn btn-outline-success btn-sm">
+                                <i class="fas fa-edit"></i> Edit Farm
+                            </a>
+                        {% else %}
+                            <p class="text-muted">No farm registered</p>
+                            <a href="{% url 'create-farm' %}" class="btn btn-success btn-sm">
+                                <i class="fas fa-plus"></i> Create Farm
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card stat-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-seedling fa-3x text-success mb-3"></i>
+                        <div class="stat-number">{{ products_count|default:0 }}</div>
+                        <h5>Products</h5>
+                        <a href="#" class="btn btn-outline-success btn-sm">
+                            <i class="fas fa-plus"></i> Add Product
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card stat-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-shopping-cart fa-3x text-success mb-3"></i>
+                        <div class="stat-number">{{ orders_count|default:0 }}</div>
+                        <h5>Orders</h5>
+                        <a href="#" class="btn btn-outline-success btn-sm">
+                            <i class="fas fa-eye"></i> View Orders
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if farm %}
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-line"></i> Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 mb-2">
+                                <a href="{% url 'edit-farm' %}" class="btn btn-outline-success w-100">
+                                    <i class="fas fa-edit"></i> Edit Farm Details
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <a href="#" class="btn btn-outline-success w-100">
+                                    <i class="fas fa-plus"></i> Add New Product
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <a href="#" class="btn btn-outline-success w-100">
+                                    <i class="fas fa-chart-bar"></i> View Analytics
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <a href="{% url 'farm-detail' farm.pk %}" class="btn btn-outline-success w-100">
+                                    <i class="fas fa-eye"></i> View Farm Page
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    {% elif user.user_type == 'customer' %}
+        <!-- Customer Dashboard -->
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card stat-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-shopping-bag fa-3x text-success mb-3"></i>
+                        <div class="stat-number">{{ orders_count|default:0 }}</div>
+                        <h5>My Orders</h5>
+                        <a href="#" class="btn btn-outline-success btn-sm">
+                            <i class="fas fa-eye"></i> View Orders
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card stat-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-heart fa-3x text-success mb-3"></i>
+                        <div class="stat-number">0</div>
+                        <h5>Wishlist</h5>
+                        <a href="#" class="btn btn-outline-success btn-sm">
+                            <i class="fas fa-eye"></i> View Wishlist
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card stat-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-star fa-3x text-success mb-3"></i>
+                        <div class="stat-number">0</div>
+                        <h5>Reviews</h5>
+                        <a href="#" class="btn btn-outline-success btn-sm">
+                            <i class="fas fa-eye"></i> My Reviews
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-shopping-cart"></i> Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 mb-2">
+                                <a href="{% url 'farm-list' %}" class="btn btn-outline-success w-100">
+                                    <i class="fas fa-store"></i> Browse Farms
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <a href="#" class="btn btn-outline-success w-100">
+                                    <i class="fas fa-apple-alt"></i> Browse Products
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <a href="#" class="btn btn-outline-success w-100">
+                                    <i class="fas fa-shopping-cart"></i> My Cart
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <a href="{% url 'profile' %}" class="btn btn-outline-success w-100">
+                                    <i class="fas fa-user"></i> Edit Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Profile Information -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-user"></i> Profile Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Name:</strong> {{ user.full_name|default:"Not provided" }}</p>
+                            <p><strong>Email:</strong> {{ user.email }}</p>
+                            <p><strong>Phone:</strong> {{ user.phone_number|default:"Not provided" }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>User Type:</strong> {{ user.get_user_type_display }}</p>
+                            <p><strong>Member Since:</strong> {{ user.date_joined|date:"F d, Y" }}</p>
+                            <p><strong>Status:</strong> 
+                                {% if user.is_verified %}
+                                    <span class="badge bg-success">Verified</span>
+                                {% else %}
+                                    <span class="badge bg-warning">Pending Verification</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <a href="{% url 'profile' %}" class="btn btn-success">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
